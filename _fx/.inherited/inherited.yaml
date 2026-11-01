@@ -11,7 +11,7 @@ parent:
   full-name: /fuxion
   url: https://github.com/osjimenez/Fuxion-space.git
   ref: main
-  commit: 5e888d1
+  commit: 99041f0
 files:
   - path: dotnet/default.props
     from: /fuxion

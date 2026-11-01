@@ -3,6 +3,6 @@
     "runner": "Microsoft.Testing.Platform"
   },
   "msbuild-sdks": {
-    "Fuxion.Tool.Sdk": "0.9.20"
+    "Fuxion.Tool.Sdk": "0.9.34"
   }
 }
