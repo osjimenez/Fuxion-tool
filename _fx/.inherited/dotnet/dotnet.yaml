@@ -57,7 +57,7 @@ imports:
 packages:
   - ids: [Aspire.Hosting.RabbitMQ]
     versions:
-      - version: 13.6.4
+      - version: 13.6.5
   - ids: [Aspire.RabbitMQ.Client.v7]
     versions:
       - version: 9.5.2
@@ -154,9 +154,15 @@ packages:
   - ids: [xunit.v3, xunit.v3.assert, xunit.v3.extensibility.core]
     versions:
       - version: 4.0.2
-  - ids: [Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.OpenApi, Microsoft.AspNetCore.SignalR.Client, Microsoft.Bcl.AsyncInterfaces, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Hosting, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Hosting.WindowsServices, Microsoft.Extensions.Http, Microsoft.Extensions.Logging.Configuration, System.Drawing.Common, System.Management, System.Text.Json]
+  - ids: [Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.OpenApi, Microsoft.AspNetCore.SignalR.Client, Microsoft.Bcl.AsyncInterfaces, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Hosting, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Hosting.WindowsServices, Microsoft.Extensions.Http, Microsoft.Extensions.Logging.Configuration, System.Drawing.Common, System.Management]
     versions:
       - version: 11.0.0-rc.3.26522.148
+        when: $(IsNet11)
+      - version: 10.0.14
+        when: $(IsNet10) Or $(IsStandardOrOldFrameworks)
+  - ids: [System.Text.Json]
+    versions:
+      - version: 11.0.0
         when: $(IsNet11)
       - version: 10.0.14
         when: $(IsNet10) Or $(IsStandardOrOldFrameworks)
