@@ -55,9 +55,9 @@ imports:
   - targets: polysharp.targets
     when: $(IsStandardOrOldFrameworks)
 packages:
-  - ids: [Aspire.Hosting.RabbitMQ]
+  - ids: [Aspire.Hosting.RabbitMQ, Aspire.Hosting.Dotnet, Aspire.Hosting.AppHost]
     versions:
-      - version: 13.6.5
+      - version: 17.0.1
   - ids: [Aspire.RabbitMQ.Client.v7]
     versions:
       - version: 9.5.2
@@ -69,22 +69,22 @@ packages:
       - version: 23.3.9
   - ids: [KubernetesClient]
     versions:
-      - version: 21.0.8
+      - version: 21.0.41
   - ids: [Microsoft.AspNet.WebApi.Core]
     versions:
       - version: 5.3.0
   - ids: [Microsoft.Build.Utilities.Core]
     versions:
-      - version: 18.11.0
+      - version: 18.12.2
   - ids: [Microsoft.CodeAnalysis.Analyzers, Microsoft.CodeAnalysis.CSharp, Microsoft.CodeAnalysis.CSharp.Workspaces]
     versions:
-      - version: 5.9.0
+      - version: 5.12.0
   - ids: [Microsoft.CSharp]
     versions:
       - version: 4.7.0
   - ids: [Microsoft.Extensions.Http.Resilience, Microsoft.Extensions.ServiceDiscovery]
     versions:
-      - version: 10.11.0
+      - version: 11.0.1
   - ids: [Microsoft.Orleans.EventSourcing, Microsoft.Orleans.Sdk]
     versions:
       - version: 10.4.2
@@ -93,7 +93,7 @@ packages:
       - version: 7.0.0
   - ids: [Microsoft.SqlServer.TransactSql.ScriptDom]
     versions:
-      - version: 180.140.0
+      - version: 180.154.0
   - ids: [Microsoft.Testing.Extensions.CodeCoverage]
     versions:
       - version: 18.12.0
@@ -105,31 +105,31 @@ packages:
       - version: 5.2.0.1603
   - ids: [OpenTelemetry.Exporter.OpenTelemetryProtocol, OpenTelemetry.Extensions.Hosting, OpenTelemetry.Instrumentation.AspNetCore, OpenTelemetry.Instrumentation.Http, OpenTelemetry.Instrumentation.Runtime]
     versions:
-      - version: 1.20.1
+      - version: 1.21.0
   - ids: [Polly]
     versions:
-      - version: 8.9.0
+      - version: 8.9.1
   - ids: [PolySharp]
     versions:
-      - version: 1.16.0
+      - version: 1.17.1
   - ids: [RabbitMQ.Client]
     versions:
-      - version: 7.2.2
+      - version: 7.3.0
   - ids: [ReactiveUI.WPF]
     versions:
-      - version: 23.2.9
+      - version: 28.1.0
   - ids: [SharpYaml]
     versions:
-      - version: 3.16.0
+      - version: 3.18.0
   - ids: [Spectre.Console, Spectre.Console.Json]
     versions:
       - version: 0.57.2
   - ids: [Swashbuckle.AspNetCore]
     versions:
-      - version: 10.3.1
+      - version: 11.0.1
   - ids: [System.CommandLine]
     versions:
-      - version: 2.0.14
+      - version: 3.0.0
   - ids: [System.ComponentModel.Annotations]
     versions:
       - version: 5.0.0
@@ -139,42 +139,30 @@ packages:
   - ids: [System.Reactive]
     versions:
       - version: 7.0.0
-  - ids: [System.Security.Cryptography.Pkcs]
-    versions:
-      - version: 10.0.14
   - ids: [Testcontainers.MongoDb, Testcontainers.MsSql, Testcontainers.XunitV3]
     versions:
-      - version: 4.16.0
+      - version: 4.17.0
   - ids: [XenoAtom.Terminal.UI]
     versions:
-      - version: 3.10.0
+      - version: 3.12.0
   - ids: [xunit.analyzers]
     versions:
-      - version: 2.2.0
+      - version: 2.4.0
   - ids: [xunit.v3, xunit.v3.assert, xunit.v3.extensibility.core]
     versions:
-      - version: 4.0.2
-  - ids: [Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.OpenApi, Microsoft.AspNetCore.SignalR.Client, Microsoft.Bcl.AsyncInterfaces, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Hosting, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Hosting.WindowsServices, Microsoft.Extensions.Http, Microsoft.Extensions.Logging.Configuration, System.Drawing.Common, System.Management]
+      - version: 4.0.4
+  - ids: [Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.OpenApi, Microsoft.AspNetCore.SignalR.Client, Microsoft.Bcl.AsyncInterfaces, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Hosting, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Hosting.WindowsServices, Microsoft.Extensions.Http, Microsoft.Extensions.Logging.Configuration, System.Drawing.Common, System.Management, System.Text.Json]
     versions:
-      - version: 11.0.0-rc.3.26522.148
-        when: $(IsNet11)
-      - version: 10.0.14
-        when: $(IsNet10) Or $(IsStandardOrOldFrameworks)
-  - ids: [System.Text.Json]
+      - version: 11.0.0
+  - ids: [Microsoft.EntityFrameworkCore, Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Sqlite, Microsoft.EntityFrameworkCore.SqlServer]
     versions:
       - version: 11.0.0
         when: $(IsNet11)
-      - version: 10.0.14
-        when: $(IsNet10) Or $(IsStandardOrOldFrameworks)
-  - ids: [Microsoft.EntityFrameworkCore, Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Sqlite, Microsoft.EntityFrameworkCore.SqlServer]
-    versions:
-      - version: 11.0.0-rc.3.26522.148
-        when: $(IsNet11)
-      - version: 10.0.14
+      - version: 10.0.15
         when: $(IsNet10)
   - ids: [MongoDB.EntityFrameworkCore]
     versions:
-      - version: 10.0.4
+      - version: 10.0.6
         when: $(IsNet10) Or $(IsNet11)
-      - version: 9.1.4
+      - version: 9.1.6
         when: $(IsStandardOrOldFrameworks)
